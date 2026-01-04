@@ -1,0 +1,41 @@
+/* מכולת כפתורי האימות בצד ימין */
+.auth-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-right: 20px; /* ריווח מהקצה הימני של המסך */
+}
+
+/* עיצוב כפתור התחברות/הרשמה בסגנון "הסל שלי" */
+.auth-btn {
+  background-color: #3498db; /* הכחול של כפתור הסל בתמונה */
+  color: white;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 50px; /* צורת קפסולה מושלמת */
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* אפקט מעבר עכבר */
+.auth-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* כפתור הרשמה - ניתן להשאיר כחול לאחידות או ירוק להדגשה */
+.auth-btn.register {
+  background-color: #2ecc71; /* ירוק התואם לכפתור "בצע הזמנה" בסל */
+}
+
+.auth-btn.register:hover {
+  background-color: #27ae60;
+}

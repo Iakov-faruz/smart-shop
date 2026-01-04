@@ -1,13 +1,16 @@
 import React from 'react';
 import ProductCard from './ProductCard';
 
-const MainContent = ({ products }) => {
+const MainContent = ({ products, onAddToCart }) => {
   return (
     <main className="product-grid">
-      {products.map((product) => (
-        /* הוספת ה-key כאן היא הפתרון לשגיאה */
-        /* השתמש ב-ProductID כפי שהגדרנו בשאילתת ה-SQL */
-        <ProductCard key={product.ProductID || product.ProductName} product={product} />
+      {products.map((product, index) => (
+        <ProductCard
+          // הגנה: משתמש ב-ProductID, אם אין אז ב-id, ואם אין אז באינדקס
+          key={product.ProductID || product.id || index} 
+          product={product}
+          onAddToCart={onAddToCart}
+        />
       ))}
     </main>
   );

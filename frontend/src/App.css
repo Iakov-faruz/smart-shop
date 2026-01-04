@@ -118,3 +118,257 @@
   padding: 20px; /* צמצום הריווח מהקצוות */
   width: 100%;
 }
+/* --- עיצוב עגלת קניות Sidebar --- */
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 2000; /* חייב להיות מעל ה-Header המוקפא */
+  display: flex;
+  justify-content: flex-end; /* פתיחה מצד ימין */
+}
+
+.cart-sidebar {
+  width: 400px;
+  max-width: 90%;
+  height: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  animation: slideLeft 0.3s ease-out;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.cart-header {
+  padding: 20px;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+
+.quantity-controls button {
+  padding: 2px 8px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.cart-footer {
+  padding: 20px;
+  border-top: 2px solid #eee;
+  background: #f9f9f9;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+/* מיקום הכותרת והסל בשורה אחת */
+.header-top {
+  display: flex;
+  justify-content: space-between; /* דוחף את הכותרת לצד אחד ואת הסל לצד שני */
+  align-items: center;
+  padding: 0 50px; /* רווח מהצדדים */
+  width: 100%;
+}
+
+/* עיצוב כפתור הסל */
+.cart-toggle-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px; /* צורה מעוגלת */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.cart-toggle-btn:hover {
+  background: #2980b9;
+  transform: scale(1.05);
+}
+
+.cart-icon {
+  font-size: 1.4rem;
+}
+
+/* הבועה האדומה של מספר המוצרים */
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #e74c3c;
+  color: white;
+  font-size: 0.8rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #2c3e50;
+  font-weight: bold;
+}
+
+/* התאמה לנייד - במידה והמסך קטן */
+@media (max-width: 600px) {
+  .header-top {
+    padding: 0 20px;
+  }
+  .cart-text {
+    display: none; /* מחביא את המילה "הסל שלי" בטלפון ומשאיר רק אייקון */
+  }
+}
+.cart-item-details {
+  flex: 2;
+  text-align: right;
+}
+
+.item-name {
+  margin: 0;
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+.item-category {
+  font-size: 0.75rem;
+  color: #95a5a6;
+  margin: 2px 0;
+}
+
+.item-pricing {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+.unit-price { color: #7f8c8d; }
+.total-item-price { font-weight: bold; color: #27ae60; }
+
+.cart-item-actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-picker {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.qty-picker button {
+  border: none;
+  background: #ddd;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.qty-num {
+  padding: 0 10px;
+  font-weight: bold;
+}
+
+/* מיכל הכפתורים בתחתית הסל */
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* כפתור התשלום הראשי */
+.checkout-btn {
+  background-color: #27ae60;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.checkout-btn:hover {
+  background-color: #219150;
+}
+
+/* שיפור כפתור ריקון הסל - עיצוב עדין יותר */
+.clear-cart-btn {
+  background: transparent;
+  color: #e74c3c; /* צבע אדום עדין */
+  border: 1px solid #e74c3c;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+
+.clear-cart-btn:hover {
+  background-color: #fdf2f2; /* רקע אדמדם בהיר מאוד בריחופ */
+  box-shadow: 0 2px 5px rgba(231, 76, 60, 0.2);
+}
+/* שיפור גלילה בתוך הסל */
+.cart-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scrollbar-width: thin; /* עבור Firefox */
+  scrollbar-color: #bdc3c7 #ecf0f1; /* צבעי הגלילה */
+}
