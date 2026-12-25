@@ -23,7 +23,7 @@ app.use('/api', categoryRoutes);
 app.use((err, req, res, next) => {
     console.error('SERVER ERROR:', err.message);
     console.error('STACK:', err.stack);
-    res.status(500).send({ error: 'Internal Server Error', details: err.message });
+    res.status(500).send({ error: 'Internal Server Error' });
 });
 
 app.listen(PORT, () => {
